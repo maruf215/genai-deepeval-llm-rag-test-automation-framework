@@ -7,6 +7,9 @@
 **Built with:** Claude Code, on my MacBook (macOS, Python 3.12)
 **Date:** 2026-12-07
 
+> **Note:** Repository renamed from genai-llm-rag-test-automation-framework to
+> genai-deepeval-llm-rag-test-automation-framework to highlight the DeepEval layer.
+
 ## My role
 
 * Defined the architecture (ingestion → Chroma retrieval with role filters → fake/faulty generator → scripted agent).

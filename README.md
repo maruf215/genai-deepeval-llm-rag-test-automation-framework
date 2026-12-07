@@ -1,4 +1,6 @@
-# genai-llm-rag-test-automation-framework (Lite v0.1)
+# genai-deepeval-llm-rag-test-automation-framework (Lite v0.1)
+
+[![ci](https://github.com/maruf215/genai-deepeval-llm-rag-test-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/maruf215/genai-deepeval-llm-rag-test-automation-framework/actions/workflows/ci.yml)
 
 A Python 3.12 + pytest framework for testing a small **banking LLM/RAG assistant and agent**:
 ingestion, retrieval, grounded responses, hallucination, OWASP LLM security, agent trajectories, and

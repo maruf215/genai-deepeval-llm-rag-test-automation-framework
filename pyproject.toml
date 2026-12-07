@@ -1,5 +1,5 @@
 [project]
-name = "genai-llm-rag-test-automation-framework"
+name = "genai-deepeval-llm-rag-test-automation-framework"
 version = "0.1.0"
 description = "Lite v0.1: pytest framework for testing a banking LLM/RAG assistant and agent"
 requires-python = ">=3.12"
