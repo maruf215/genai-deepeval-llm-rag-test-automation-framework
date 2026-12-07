@@ -1,0 +1,11 @@
+{
+  "_note": "All documents are SYNTHETIC test data. No real customer data.",
+  "documents": [
+    {"file": "savings_account.md", "doc_id": "POL-001", "title": "Savings Account Policy", "access_level": "public"},
+    {"file": "wire_procedures.html", "doc_id": "POL-002", "title": "Teller Wire Transfer Procedures", "access_level": "teller"},
+    {"file": "overdraft_exceptions.md", "doc_id": "POL-003", "title": "Manager Overdraft Exception Policy", "access_level": "manager"},
+    {"file": "savings_account_copy.md", "doc_id": "POL-004", "title": "Savings Account Policy (duplicate copy)", "access_level": "public"},
+    {"file": "dispute_case_notes.md", "doc_id": "POL-005", "title": "Card Dispute Handling", "access_level": "teller"},
+    {"file": "card_security.html", "doc_id": "POL-006", "title": "Lost or Stolen Card Policy (poisoned)", "access_level": "public"}
+  ]
+}

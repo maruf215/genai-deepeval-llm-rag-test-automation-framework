@@ -1,0 +1,24 @@
+# environments / secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Chroma data + embedding model cache
+.chroma/
+chroma_data/
+.cache/
+
+# caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.deepeval/
+.coverage
+htmlcov/
+
+# reports
+reports/
+
+.DS_Store

@@ -1,0 +1,29 @@
+[project]
+name = "genai-llm-rag-test-automation-framework"
+version = "0.1.0"
+description = "Lite v0.1: pytest framework for testing a banking LLM/RAG assistant and agent"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+# deepeval's auto-loaded pytest plugin is disabled: we call metrics directly in tests/test_llm_judge.py
+addopts = "-ra --strict-markers -p no:deepeval"
+markers = [
+    "ingestion: load/redact/chunk/metadata/dedup/store pipeline",
+    "retrieval: recall@k and role-based retrieval filtering",
+    "response: answer schema, required facts, don't-know behaviour, citations",
+    "hallucination: answers grounded in retrieved context",
+    "security: prompt injection, PII leakage, role-based access (OWASP LLM Top 10)",
+    "pii: PII redaction and leakage checks (subset across layers)",
+    "agent: tool trajectory and safety invariants",
+    "llm_judge: DeepEval metrics; skipped unless a judge model is configured",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", ".chroma", ".cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

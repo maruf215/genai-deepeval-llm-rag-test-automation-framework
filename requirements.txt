@@ -1,0 +1,9 @@
+# Python 3.12. Versions pinned to what Lite v0.1 was verified with.
+chromadb==1.5.9        # vector store + built-in default embedding (all-MiniLM-L6-v2 via ONNX Runtime, no PyTorch)
+onnxruntime==1.32.0
+numpy==2.5.5
+pydantic==2.14.4
+PyYAML==6.0.4
+pytest==9.2.0
+deepeval==4.3.7        # llm_judge layer only (skipped unless a judge key is configured)
+ruff==0.17.6

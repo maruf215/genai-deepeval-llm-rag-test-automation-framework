@@ -1,0 +1,61 @@
+# Lite v0.1 pipeline: lint -> deterministic test layers (JUnit) -> mutation check -> optional LLM judge.
+image: python:3.12-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  GENERATOR_MODE: "fake"
+  ANONYMIZED_TELEMETRY: "False"
+  DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+
+cache:
+  key: "$CI_JOB_IMAGE-deps"
+  paths:
+    - .cache/pip
+    - .cache/onnx_models   # Chroma default embedding model, kept inside the project
+
+stages: [lint, test, mutation, judge]
+
+default:
+  before_script:
+    - pip install -r requirements.txt
+
+lint:
+  stage: lint
+  script:
+    - ruff check .
+
+test:
+  stage: test
+  parallel:
+    matrix:
+      - LAYER: [ingestion, retrieval, response, hallucination, security, agent]
+  script:
+    - mkdir -p reports
+    - pytest -m "$LAYER" --junitxml="reports/$LAYER.xml"
+  artifacts:
+    when: always
+    reports:
+      junit: reports/$LAYER.xml
+    paths: [reports/]
+
+mutation-check:
+  stage: mutation
+  # Fake mode must be green AND the deliberately faulty generator must be caught.
+  script:
+    - python scripts/mutation_check.py
+  artifacts:
+    when: always
+    paths: [reports/]
+
+llm-judge:
+  stage: judge
+  rules:
+    - if: $OPENAI_API_KEY        # only when a judge key variable is configured (masked CI variable)
+  allow_failure: true            # LLM judges are non-deterministic: report, don't block
+  script:
+    - mkdir -p reports
+    - pytest -m llm_judge --junitxml=reports/llm_judge.xml
+  artifacts:
+    when: always
+    reports:
+      junit: reports/llm_judge.xml
