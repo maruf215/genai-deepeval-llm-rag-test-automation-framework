@@ -60,6 +60,9 @@ never appear in tool logs.
 
 ## 6. LLM-judge non-determinism
 
+See [DEEPEVAL_IMPLEMENTATION.md](DEEPEVAL_IMPLEMENTATION.md) for how the DeepEval layer is wired
+(golden row → `LLMTestCase` → metrics → thresholds), how the judge is configured, and its current status.
+
 Judge scores vary between runs and models. They are therefore **not** a merge gate in v0.1: the CI job
 runs only when a judge key is set and uses `allow_failure`. Planned mitigations: pin judge model and
 temperature 0, run N repeats and gate on the median, track score drift over time, and spot-check judge

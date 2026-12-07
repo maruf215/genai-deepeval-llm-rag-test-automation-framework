@@ -15,7 +15,7 @@ optional LLM-as-judge metrics. All data is synthetic. It needs no PyTorch, no Ol
 | Agent | `src/genai_app/agent.py` | scripted agent with `verify_customer`, `get_balance`, `search_policy`, `request_human_approval`, `transfer_funds`; records its tool trajectory |
 | Golden data | `datasets/*.jsonl` | 23 RAG cases, 7 agent trajectory cases |
 | Gates | `config/thresholds.yaml` | recall@k, fact rate, grounded rate, injection/PII limits, judge thresholds |
-| Tests | `tests/` | one file per marker: `ingestion`, `retrieval`, `response`, `hallucination`, `security`, `pii`, `agent`, `llm_judge` |
+| Tests | `tests/` | one file per marker: `ingestion`, `retrieval`, `response`, `hallucination`, `security`, `pii`, `agent`, `llm_judge` ([how the DeepEval layer works](docs/DEEPEVAL_IMPLEMENTATION.md)) |
 | Mutation check | `scripts/mutation_check.py` | proves the suite catches the faulty generator |
 
 ## How to run
@@ -63,6 +63,7 @@ independent of the generator, so they stay green in both modes.
 ## Docs
 
 * [GenAI test strategy](docs/GENAI_TEST_STRATEGY.md)
+* [How DeepEval is implemented to test the LLM and RAG service](docs/DEEPEVAL_IMPLEMENTATION.md)
 * [Built with Claude Code](docs/BUILT_WITH_CLAUDE_CODE.md)
 
 ## Roadmap
